@@ -1,56 +1,138 @@
-body{
+* {
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: hsl(0, 0%, 95%);
+    padding: 0;
+    box-sizing: border-box;
 }
-#calculator{
-    font-family: Arial, san-serif;
-    background-color: hsl(0, 0%, 15%);
-    border-radius: 15px;
-    max-width: 500px;
-    overflow: hidden;
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: system-ui, -apple-system, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    color: #222;
 }
-#display{
+
+.container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    padding: 2rem 1.5rem;
     width: 100%;
-    padding: 20px;
-    font-size: 5rem;
-    text-align: left;
+    max-width: 480px;
+    transition: transform 0.2s ease;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    margin-bottom: 0.8rem;
+    color: #2c3e50;
+}
+
+h2 {
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+    margin: 1.5rem 0 1rem;
+    line-height: 1.35;
+    color: #34495e;
+}
+
+p {
+    margin-bottom: 1.2rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+button {
+    padding: 0.9rem 1.8rem;
     border: none;
-    background-color: hsl(0, 0%, 20%);
+    border-radius: 10px;
+    background: #667eea;
     color: white;
-}
-#keys{
-    display:grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    padding: 25px;
-}
-button{
-    width: 100px;
-    height: 100px;
-    border-radius: 50px;
-    border: none; 
-    background-color: hsl(0, 0%, 30%);
-    color: white;
-    font-size: 3rem;
-    font-weight: bold;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
-button:hover{
-    background-color: hsl(0, 0%, 40%);
+
+button:hover:not(:disabled) {
+    background: #5a6fdc;
+    transform: translateY(-1px);
 }
-button:active{
-    background-color: hsl(0, 0%, 50%);
+
+button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
 }
-.operator-btn{
-    background-color: hsl(35, 100%, 55%);
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 1.5rem 0 1.8rem;
 }
-.operator-btn:hover{
-    background-color: hsl(35, 100%, 65%);
+
+.option {
+    padding: 1rem 1.2rem;
+    border: 2px solid #dfe6f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-size: 1.05rem;
+    background: #f8fafc;
 }
-.operator-btn:active{
-    background-color: hsl(35, 100%, 75%);
+
+.option:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+    transform: translateX(4px);
+}
+
+.option.correct {
+    background: #27ae60;
+    color: white;
+    border-color: #27ae60;
+}
+
+.option.wrong {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+#feedback {
+    min-height: 1.6rem;
+    font-weight: 600;
+    margin: 1rem 0;
+    font-size: 1.1rem;
+}
+
+#feedback.correct { color: #27ae60; }
+#feedback.wrong   { color: #e74c3c; }
+
+@media (max-width: 480px) {
+    .container {
+    padding: 1.6rem 1.2rem;
+}
+button {
+    width: 100%;
+}
 }

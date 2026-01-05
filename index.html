@@ -1,34 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width-device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Programming Quiz</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <div id="calculator">
-        <input id="display" readonly>
-        <div id="keys">
-            <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
-            <button onclick="appendToDisplay('7')">7</button>
-            <button onclick="appendToDisplay('8')">8</button>
-            <button onclick="appendToDisplay('9')">9</button>
-            <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
-            <button onclick="appendToDisplay('4')">4</button>
-            <button onclick="appendToDisplay('5')">5</button>
-            <button onclick="appendToDisplay('6')">6</button>
-            <button onclick="appendToDisplay('*')" class="operator-btn">*</button>
-            <button onclick="appendToDisplay('1')">1</button>
-            <button onclick="appendToDisplay('2')">2</button>
-            <button onclick="appendToDisplay('3')">3</button>
-            <button onclick="appendToDisplay('/')" class="operator-btn">/</button>
-            <button onclick="appendToDisplay('0')">0</button>
-            <button onclick="appendToDisplay('.')">.</button>
-            <button onclick="calculate()">=</button>
-            <button onclick="clearDisplay()" class="operator-btn">C</button>
-        </div>
+
+    <div class="container">
+
+    <section id="start-page" class="page active">
+        <h1>Programming Quiz</h1>
+        <p>Test your general programming knowledge</p>
+        <button id="start-btn">Start Quiz</button>
+    </section>
+
+    <section id="quiz-page" class="page">
+        <div class="top-bar">
+        <span id="question-number">Question 1/5</span>
+        <span id="score">Score: 0</span>
+    </div>
+
+        <h2 id="question"></h2>
+
+        <div id="options" class="options"></div>
+
+        <div id="feedback"></div>
+
+        <button id="next-btn" disabled>Next Question</button>
+    </section>
+
+    <section id="result-page" class="page">
+        <h1>Quiz Completed 🎉</h1>
+        <p id="final-score"></p>
+        <button onclick="location.reload()">Play Again</button>
+    </section>
+
     </div>
 
     <script src="index.js"></script>
