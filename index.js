@@ -1,117 +1,150 @@
-// Elements
-const startPage    = document.getElementById('start-page');
-const quizPage     = document.getElementById('quiz-page');
-const resultPage   = document.getElementById('result-page');
+document.addEventListener("DOMContentLoaded", () => {
+    const questions = [
+        {
+            question: "What does HTML stand for?",
+            options: [
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyperlinks Text Mark Language",
+                "None"
+            ],
+            answer: 0
+        },
+        {
+            question: "Which keyword is used to declare a variable in JavaScript?",
+            options: ["var", "int", "string", "float"],
+            answer: 0
+        },
+        {
+            question: "Which language is used for styling web pages?",
+            options: ["HTML", "Python", "CSS", "Java"],
+            answer: 2
+        },
+        {
+            question: "What symbol is used for single-line comments in JavaScript?",
+            options: ["<!-- -->", "//", "/* */", "#"],
+            answer: 1
+        },
+        {
+            question: "Which of these is NOT a programming language?",
+            options: ["Java", "Python", "HTML", "C++"],
+            answer: 2
+        }
+    ];
 
-const startBtn     = document.getElementById('start-btn');
-const nextBtn      = document.getElementById('next-btn');
+    let currentIndex = 0;
+    let score = 0;
 
-const questionEl   = document.getElementById('question');
-const optionsEl    = document.getElementById('options');
-const feedbackEl   = document.getElementById('feedback');
-const scoreEl      = document.getElementById('score');
-const qNumberEl    = document.getElementById('question-number');
-const finalScoreEl = document.getElementById('final-score');
+    const startBtn         = document.getElementById("start-btn");
+    const nextBtn          = document.getElementById("next-btn");
+    const backBtn          = document.getElementById("back-btn");
+    const restartBtn       = document.getElementById("restart-btn");
+    const questionEl       = document.getElementById("question");
+    const optionsEl        = document.getElementById("options");
+    const feedbackEl       = document.getElementById("feedback");
+    const questionNumberEl = document.getElementById("question-number");
+    const finalScoreEl     = document.getElementById("final-score");
 
-let currentQuestionIndex = 0;
-let score = 0;
+    function showScreen(screenId) {
+        document.querySelectorAll(".screen").forEach(screen => {
+            screen.classList.remove("active");
+        });
+        document.getElementById(screenId).classList.add("active");
+    }
 
-const questions = [
-    {
-    question: "What does HTML stand for?",
-    options: [
-        "Hyper Text Markup Language",
-        "High Text Machine Language",
-        "Hyperlinks Text Mark Language",
-        "None of the above"
-    ],
-    answer: 0
-},
-    {
-    question: "Which keyword is used to declare variables in modern JavaScript?",
-    options: ["var", "let / const", "int", "define"],
-    answer: 1
-},
-    {
-    question: "Which language is mainly used for styling web pages?",
-    options: ["HTML", "Python", "CSS", "Java"],
-    answer: 2
-},
-    {
-    question: "What symbol starts a single-line comment in JavaScript?",
-    options: ["<!-- -->", "//", "/* */", "#"],
-    answer: 1
-},
-    {
-    question: "Which of these is NOT a programming language?",
-    options: ["Java", "Python", "HTML", "Rust"],
-    answer: 2
-}
-];
+    function resetQuiz() {
+        currentIndex = 0;
+        score = 0;
+        localStorage.removeItem("quiz-currentIndex");
+        localStorage.removeItem("quiz-score");
+        showScreen("start-page");
+    }
 
-questions.sort(() => Math.random() - 0.5);
+    function saveProgress() {
+        localStorage.setItem("quiz-currentIndex", currentIndex);
+        localStorage.setItem("quiz-score", score);
+    }
 
-function showPage(pageToShow) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    pageToShow.classList.add('active');
-}
+    function loadQuestion() {
+        if (currentIndex >= questions.length) {
+            showScreen("result-page");
+            finalScoreEl.textContent = `You scored ${score} out of ${questions.length}`;
+            return;
+        }
 
-function loadQuestion() {
-    const q = questions[currentQuestionIndex];
+        const q = questions[currentIndex];
 
-    nextBtn.disabled = true;
-    feedbackEl.textContent = '';
-    feedbackEl.className = '';
-    optionsEl.innerHTML = '';
+        questionEl.textContent = q.question;
+        questionNumberEl.textContent = `Question ${currentIndex + 1} / ${questions.length}`;
+        feedbackEl.textContent = "";
+        optionsEl.innerHTML = "";
 
-    questionEl.textContent = q.question;
-    qNumberEl.textContent = `Question ${currentQuestionIndex + 1}/${questions.length}`;
+        backBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = true;
 
-    q.options.forEach((text, index) => {
-    const btn = document.createElement('div');
-    btn.className = 'option';
-    btn.textContent = text;
+        q.options.forEach((text, index) => {
+            const optionDiv = document.createElement("div");
+            optionDiv.className = "option";
+            optionDiv.textContent = text;
 
-    btn.addEventListener('click', () => selectAnswer(index, btn));
-    optionsEl.appendChild(btn);
-});
-}
+            optionDiv.addEventListener("click", () => {
+                selectAnswer(optionDiv, index);
+            });
 
-function selectAnswer(selectedIndex, selectedElement) {
-    const correctIndex = questions[currentQuestionIndex].answer;
-    const allOptions = [...optionsEl.children];
+            optionsEl.appendChild(optionDiv);
+        });
+    }
 
-    allOptions.forEach(el => el.style.pointerEvents = 'none');
+    function selectAnswer(selectedOption, selectedIndex) {
+        const correctIndex = questions[currentIndex].answer;
+        const allOptions = optionsEl.querySelectorAll(".option");
 
-    allOptions[correctIndex].classList.add('correct');
+        allOptions.forEach(opt => {
+            opt.style.pointerEvents = "none";
+        });
 
-    if (selectedIndex === correctIndex) {
-    selectedElement.classList.add('correct');
-    feedbackEl.textContent = 'Correct! ✔';
-    feedbackEl.className = 'correct';
-    score++;
-} else {
-    selectedElement.classList.add('wrong');
-    feedbackEl.textContent = 'Wrong ✗';
-    feedbackEl.className = 'wrong';
-}
+        if (selectedIndex === correctIndex) {
+            selectedOption.classList.add("correct");
+            score++;
+            feedbackEl.textContent = "Correct ✔";
+            feedbackEl.style.color = "#2ecc71";
+        } else {
+            selectedOption.classList.add("wrong");
+            allOptions[correctIndex].classList.add("correct");
+            feedbackEl.textContent = "Wrong ❌";
+            feedbackEl.style.color = "#e74c3c";
+        }
 
-    scoreEl.textContent = `Score: ${score}`;
-    nextBtn.disabled = false;
-}
+        saveProgress();
+        nextBtn.disabled = false;
+    }
 
-startBtn.addEventListener('click', () => {
-    showPage(quizPage);
-    loadQuestion();
-});
+    startBtn.addEventListener("click", () => {
+        resetQuiz();
+        showScreen("quiz-page");
+        loadQuestion();
+    });
 
-nextBtn.addEventListener('click', () => {
-    currentQuestionIndex++;
+    nextBtn.addEventListener("click", () => {
+        currentIndex++;
+        saveProgress();
+        loadQuestion();
+    });
 
-    if (currentQuestionIndex < questions.length) {
-    loadQuestion();
-} else {
-    finalScoreEl.innerHTML = `You scored <strong>${score}</strong> out of ${questions.length}!`;
-    showPage(resultPage);
-}
+    backBtn.addEventListener("click", () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            saveProgress();
+            loadQuestion();
+            nextBtn.disabled = false;
+        }
+    });
+
+    restartBtn.addEventListener("click", () => {
+        resetQuiz();
+    });
+
+    localStorage.removeItem("quiz-currentIndex");
+    localStorage.removeItem("quiz-score");
+    showScreen("start-page");
 });

@@ -1,43 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Programming Quiz</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <main class="app">
 
-    <section id="start-page" class="page active">
-        <h1>Programming Quiz</h1>
-        <p>Test your general programming knowledge</p>
-        <button id="start-btn">Start Quiz</button>
-    </section>
+        <section id="start-page" class="screen active">
+            <div class="logo">🧠</div>
+            <h1>Programming Quiz</h1>
+            <p>Test your Programming knowledge</p>
+            <button id="start-btn" class="primary-btn">Start Quiz</button>
+        </section>
 
-    <section id="quiz-page" class="page">
-        <div class="top-bar">
-        <span id="question-number">Question 1/5</span>
-        <span id="score">Score: 0</span>
-    </div>
+        <section id="quiz-page" class="screen">
+            <header class="question-header">
+                <span id="question-number">Question 1 / 5</span>
+            </header>
 
-        <h2 id="question"></h2>
+            <div class="question-box">
+                <h2 id="question"></h2>
+                <div class="question-bubble">?</div>
+            </div>
 
-        <div id="options" class="options"></div>
+            <div id="options" class="options-list"></div>
 
-        <div id="feedback"></div>
+            <p id="feedback"></p>
 
-        <button id="next-btn" disabled>Next Question</button>
-    </section>
+            <div class="navigation-buttons">
+                <button id="back-btn" class="nav-btn back-btn" disabled>← Back</button>
+                <button id="next-btn" class="nav-btn next-btn" disabled>Next →</button>
+            </div>
+        </section>
 
-    <section id="result-page" class="page">
-        <h1>Quiz Completed 🎉</h1>
-        <p id="final-score"></p>
-        <button onclick="location.reload()">Play Again</button>
-    </section>
+        <section id="result-page" class="screen">
+            <h1>Well Done 🎉</h1>
+            <p id="final-score"></p>
+            <button id="restart-btn" class="primary-btn">Try Again</button>
+        </section>
 
-    </div>
+    </main>
 
     <script src="index.js"></script>
 </body>
